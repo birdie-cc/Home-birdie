@@ -28,7 +28,7 @@ export default async (request: Request, context: any) => {
   }
 
   const cookie = request.headers.get("cookie") || "";
-  const match = cookie.match(/(?:^|;\\s*)home_session=([^;]+)/);
+  const match = cookie.match(/(?:^|;\s*)home_session=([^;]+)/);
   let authenticated = false;
   if (match) {
     const [expires,sig] = decodeURIComponent(match[1]).split(".");
